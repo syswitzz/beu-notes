@@ -1,0 +1,43 @@
+[project]
+name = "examvault-api"
+version = "1.0.0"
+description = "ExamVault REST API"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic>=1.15,<2",
+  "asyncpg>=0.30,<1",
+  "boto3>=1.37,<2",
+  "fastapi>=0.115,<1",
+  "google-auth>=2.38,<3",
+  "httpx>=0.28,<1",
+  "pillow>=11.1,<12",
+  "pydantic-settings>=2.8,<3",
+  "pypdf>=5.4,<6",
+  "python-jose[cryptography]>=3.4,<4",
+  "python-multipart>=0.0.20,<1",
+  "redis>=5.2,<6",
+  "requests>=2.32,<3",
+  "sqlalchemy[asyncio]>=2.0.38,<3",
+  "uvicorn[standard]>=0.34,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "aiosqlite>=0.21,<1",
+  "pytest>=8.3,<9",
+  "pytest-asyncio>=0.25,<1",
+  "ruff>=0.11,<1",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008", "E501"]

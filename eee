@@ -1,0 +1,523 @@
+Build a production-ready full-stack web application called **ExamVault**.
+
+## Project Overview
+
+ExamVault is a centralized repository for students of Bihar Engineering University (BEU) and its affiliated colleges.
+
+The platform should allow students to easily browse, search, download, and contribute academic resources.
+
+The website should prioritize:
+
+* Simplicity
+* Speed
+* Minimal design
+* Excellent user experience
+* Cost efficiency
+* Scalability
+
+The website should feel like a modern archive rather than a social platform.
+
+Do NOT add unnecessary social features such as likes, comments, follower systems, public profiles, activity feeds, badges, or contributor rankings.
+
+---
+
+# Target Audience
+
+Students from BEU-affiliated engineering colleges.
+
+Current expected scale:
+
+* 50–1000 users
+* Designed to scale later
+
+---
+
+# Tech Stack
+
+Frontend:
+
+* Next.js (latest version)
+* TypeScript
+* Tailwind CSS
+* shadcn/ui
+
+Backend:
+
+* FastAPI
+* SQLAlchemy
+* Alembic
+* Pydantic
+
+Database:
+
+* PostgreSQL
+
+Authentication:
+
+* Google OAuth only
+* JWT Access Token
+* Refresh Token
+
+Storage:
+
+* AWS S3
+
+Caching:
+
+* Redis
+
+Deployment:
+
+* Docker
+* Docker Compose
+
+API:
+
+* REST API
+
+---
+
+# Core Sections
+
+The homepage navbar should contain:
+
+1. PYQs
+2. Midsem Papers
+3. Notes
+4. Practical Files
+5. Syllabus
+
+---
+
+# Content Structure
+
+## PYQs
+
+BEU final examination papers.
+
+Structure:
+
+Branch
+→ Semester
+→ Subject
+→ Year
+→ Paper
+
+Example:
+
+CSE
+→ Semester 3
+→ Mathematics III
+→ 2024
+→ Question Paper
+
+---
+
+## Midsem Papers
+
+College-specific internal examination papers.
+
+Structure:
+
+College
+→ Branch
+→ Semester
+→ Subject
+→ Year
+→ Midsem Paper
+
+Example:
+
+GCE Gaya
+→ CSE
+→ Semester 3
+→ DSA
+→ 2025
+
+---
+
+## Notes
+
+Structure:
+
+Branch
+→ Semester
+→ Subject
+
+---
+
+## Practical Files
+
+Structure:
+
+Branch
+→ Semester
+→ Subject
+
+---
+
+## Syllabus
+
+Structure:
+
+Branch
+→ Semester
+→ Latest Syllabus PDF
+
+---
+
+# Branches
+
+Support:
+
+* CSE
+* ECE
+* EEE
+* Electrical
+* Civil
+* Mechanical
+* IT
+
+The architecture must allow new branches to be added through the admin panel.
+
+---
+
+# User Roles
+
+## Guest
+
+Can:
+
+* Browse everything
+* Search everything
+* Download files
+* Report incorrect files
+
+No account required.
+
+---
+
+## Contributor
+
+Google login required.
+
+Can:
+
+* Upload resources
+* View upload status
+
+Cannot:
+
+* Publish directly
+
+---
+
+## Admin
+
+Can:
+
+* Approve uploads
+* Reject uploads
+* Delete files
+* Ban users
+* Manage branches
+* Manage subjects
+* Manage colleges
+
+---
+
+# Authentication
+
+Google OAuth only.
+
+No email-password authentication.
+
+No signup form.
+
+No user profile pages.
+
+No public user information.
+
+No "Uploaded By" section anywhere on the website.
+
+Uploader information should be stored internally only for moderation and abuse prevention.
+
+---
+
+# Upload System
+
+Only logged-in users may upload.
+
+Supported uploads:
+
+* PDF files
+* Images
+
+If images are uploaded:
+
+* Automatically convert images into PDF
+* Store resulting PDF
+
+Users should only see PDFs in the archive.
+
+---
+
+# Upload Moderation
+
+Every upload enters a moderation queue.
+
+Workflow:
+
+Uploaded
+→ Pending Review
+→ Approved or Rejected
+
+Only approved files become publicly visible.
+
+Rejected files remain visible only to admins.
+
+---
+
+# Search System
+
+Implement fast global search.
+
+Searchable fields:
+
+* Subject
+* Semester
+* Branch
+* College
+* Year
+* Resource type
+
+Search should be available from every page.
+
+---
+
+# Report System
+
+Users can report:
+
+* Incorrect subject
+* Duplicate file
+* Wrong year
+* Corrupted file
+* Spam
+
+Reports should appear in admin dashboard.
+
+---
+
+# UI/UX Requirements
+
+Design Philosophy:
+
+Minimal
+Clean
+Academic
+Fast
+
+Avoid:
+
+* Excessive gradients
+* Fancy dashboards
+* Social media style layouts
+
+Use:
+
+* Glassmorphism only subtly
+* Clean cards
+* Soft shadows
+* Excellent typography
+* Smooth transitions
+
+The experience should feel closer to Notion, Linear, or GitHub than a flashy startup landing page.
+
+---
+
+# Responsive Design
+
+Must work perfectly on:
+
+* Mobile
+* Tablet
+* Desktop
+
+Mobile-first design required.
+
+---
+
+# Accessibility
+
+Implement:
+
+* Keyboard navigation
+* Proper semantic HTML
+* ARIA labels
+* Color contrast compliance
+
+---
+
+# Performance Requirements
+
+Target:
+
+* Lighthouse score above 90
+* Fast page loads
+* Optimized images
+* Lazy loading
+* Server-side rendering where beneficial
+
+---
+
+# Security Requirements
+
+Implement:
+
+* JWT authentication
+* Refresh tokens
+* Secure HTTP-only cookies
+* CSRF protection
+* XSS protection
+* SQL injection protection
+* Rate limiting
+* Request validation
+* File validation
+* Content type verification
+
+---
+
+# Cost Optimization
+
+This is critical.
+
+Implement:
+
+Maximum upload size:
+50 MB
+
+Maximum uploads:
+10 uploads per user per day
+
+Reject oversized files immediately.
+
+Prevent abuse that could generate excessive AWS costs.
+
+Store only approved files permanently.
+
+Automatically delete rejected uploads after a configurable retention period.
+
+---
+
+# Database Design
+
+Create a complete PostgreSQL schema including:
+
+* Users
+* Colleges
+* Branches
+* Semesters
+* Subjects
+* Resources
+* Resource Types
+* Reports
+* Upload Queue
+* Admin Actions
+
+Include all relationships.
+
+Generate migrations.
+
+---
+
+# API Requirements
+
+Generate complete REST API documentation.
+
+Include:
+
+Authentication APIs
+Upload APIs
+Search APIs
+Download APIs
+Admin APIs
+Moderation APIs
+Report APIs
+
+Provide request and response examples.
+
+---
+
+# Admin Dashboard
+
+Create a clean admin dashboard with:
+
+Pending Uploads
+Reports
+Resource Management
+User Management
+Branch Management
+College Management
+
+Focus on productivity and moderation speed.
+
+---
+
+# Deployment
+
+Provide:
+
+Dockerfiles
+Docker Compose
+Environment Variables
+Production Deployment Guide
+
+Recommended Infrastructure:
+
+Frontend:
+Vercel
+
+Backend:
+Railway or VPS
+
+Database:
+PostgreSQL
+
+Storage:
+AWS S3
+
+CDN:
+Cloudflare
+
+---
+
+# Deliverables
+
+Before generating code:
+
+1. Analyze requirements
+2. Identify edge cases
+3. Design architecture
+4. Explain design decisions
+
+Then generate:
+
+1. System architecture
+2. Database schema
+3. ER diagram
+4. Folder structure
+5. API documentation
+6. Frontend architecture
+7. Backend architecture
+8. Docker setup
+9. Deployment setup
+10. Complete production-ready code
+
+Do not skip files.
+
+Do not provide pseudocode.
+
+Follow modern software engineering best practices.
+
+Assume this application will eventually serve all BEU colleges.
