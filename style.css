@@ -488,36 +488,85 @@ svg {
 }
 
 .resource-section {
+  --section-accent: var(--accent);
+  --section-soft: var(--accent-soft);
   min-width: 0;
 }
 
+.resource-section--midsem {
+  --section-accent: #e8b667;
+  --section-soft: rgba(232, 182, 103, 0.13);
+}
+
+.resource-section--pyqs {
+  --section-accent: #6fd2b2;
+  --section-soft: rgba(111, 210, 178, 0.13);
+}
+
 .resource-header {
+  position: relative;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
+}
+
+.resource-header::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--section-accent), transparent 52%);
+  opacity: 0.65;
+  pointer-events: none;
 }
 
 .resource-header h3 {
   margin: 0;
   font-size: 16px;
   font-weight: 650;
-  line-height: 1.4;
+  line-height: 1.35;
   letter-spacing: -0.01em;
 }
 
+.resource-header h3::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--section-accent);
+  box-shadow: 0 0 0 3px var(--section-soft);
+  vertical-align: middle;
+}
+
+/* The three-column layout is too narrow for the extra acronym. */
 .heading-aside {
+  display: none;
   color: var(--muted);
-  font-weight: 400;
+  font-size: 0.86em;
+  font-weight: 450;
 }
 
 .resource-count {
-  color: var(--faint);
-  font-size: 12.5px;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: var(--section-soft);
+  color: var(--section-accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.resource-count:empty {
+  display: none;
 }
 
 .subject-list {
@@ -532,11 +581,13 @@ svg {
 }
 
 .subject-title {
-  margin: 0 0 8px;
-  font-size: 15px;
-  font-weight: 600;
+  margin: 0 0 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
   line-height: 1.5;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 
@@ -586,11 +637,11 @@ svg {
 }
 
 .document-open:hover .document-name {
-  color: var(--accent);
+  color: var(--section-accent);
 }
 
 .document-open:hover .icon {
-  color: var(--accent);
+  color: var(--section-accent);
 }
 
 .document-type {
@@ -619,8 +670,8 @@ svg {
 }
 
 .document-download:hover {
-  color: var(--accent);
-  background: var(--accent-soft);
+  color: var(--section-accent);
+  background: var(--section-soft);
 }
 
 .section-empty {
@@ -795,6 +846,10 @@ svg {
   }
 
   .tab-label-short {
+    display: inline;
+  }
+
+  .heading-aside {
     display: inline;
   }
 }
