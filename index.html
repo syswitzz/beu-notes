@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c0d">
+  <meta name="description" content="A simple collection of engineering notes and previous year question papers, organised semester-wise for BEU students.">
+  <title>BEU Notes — Semester-wise notes and previous year questions</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#semester-panel">Skip to resources</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">BEU Notes</a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#top">Home</a>
+        <a href="#semesters">Semesters</a>
+        <a href="https://anshu.eu.org" target="_blank" rel="noopener">
+          Main Website
+          <svg class="external-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M7 17 17 7"></path>
+            <path d="M8 7h9v9"></path>
+          </svg>
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <p class="eyebrow">BEU · ACADEMIC RESOURCE LIBRARY</p>
+      <h1 id="hero-heading">Your semester, organised.</h1>
+      <p class="hero-copy">
+        A simple collection of engineering notes and previous year question
+        papers, organised semester-wise.
+      </p>
+    </section>
+
+    <!-- Semester selector -->
+    <section id="semesters" class="semesters" aria-labelledby="semesters-heading">
+      <div class="label-row">
+        <h2 id="semesters-heading">Semesters</h2>
+        <p>Select a semester</p>
+      </div>
+
+      <!-- Tabs are built from library.json -->
+      <div class="semester-tabs" role="tablist" aria-label="Semester">
+      </div>
+    </section>
+
+    <!-- Resource library -->
+    <section id="library" class="library" aria-labelledby="library-heading">
+      <div class="library-toolbar">
+        <div class="library-heading-group">
+          <h2 id="library-heading" class="library-heading">Semester 3</h2>
+          <p id="library-summary" class="library-summary" aria-live="polite">
+            Loading resources…
+          </p>
+        </div>
+
+        <div class="search-field">
+          <label class="sr-only" for="resource-search">Search subjects and documents</label>
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input
+            id="resource-search"
+            type="search"
+            placeholder="Search subjects and documents"
+            autocomplete="off"
+            spellcheck="false"
+          >
+        </div>
+      </div>
+
+      <div id="semester-panel" role="tabpanel" aria-labelledby="semester-tab-semester-3" tabindex="0">
+        <!-- Shown for semesters without resources -->
+        <div id="library-empty" class="empty-state" hidden>
+          <h3 id="library-empty-title">Resources coming soon.</h3>
+          <p id="library-empty-copy">Notes, midsems, and previous year questions will be added here.</p>
+        </div>
+
+        <div id="resource-grid" class="resource-grid">
+          <!-- Notes -->
+          <section class="resource-section" aria-labelledby="notes-heading">
+            <div class="resource-header">
+              <h3 id="notes-heading">Notes</h3>
+              <span id="notes-count" class="resource-count"></span>
+            </div>
+            <!-- Subject groups are built from library.json -->
+            <div id="notes-list" class="subject-list"></div>
+          </section>
+
+          <!-- Midsemester Questions -->
+          <section class="resource-section" aria-labelledby="midsem-heading">
+            <div class="resource-header">
+              <h3 id="midsem-heading">Midsems</h3>
+              <span id="midsem-count" class="resource-count"></span>
+            </div>
+            <!-- Subject groups are built from library.json -->
+            <div id="midsem-list" class="subject-list"></div>
+          </section>
+
+          <!-- Previous Year Questions -->
+          <section class="resource-section" aria-labelledby="pyqs-heading">
+            <div class="resource-header">
+              <h3 id="pyqs-heading">
+                Previous Year Questions <span class="heading-aside">(PYQs)</span>
+              </h3>
+              <span id="pyqs-count" class="resource-count"></span>
+            </div>
+            <!-- Subject groups are built from library.json -->
+            <div id="pyqs-list" class="subject-list"></div>
+          </section>
+        </div>
+      </div>
+
+      <noscript>
+        <p class="no-script">Please enable JavaScript to browse the resource library.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>BEU Notes <span aria-hidden="true">·</span> An independent collection of academic resources.</p>
+      <p>
+        Main website:
+        <a href="https://anshu.eu.org" target="_blank" rel="noopener">https://anshu.eu.org</a>
+        <span aria-hidden="true">·</span> © 2026
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
