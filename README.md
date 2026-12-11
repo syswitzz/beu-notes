@@ -4,7 +4,7 @@ Semester-wise notes, midsems, and previous year question papers for BEU.
 
 ## Add PDFs
 
-Drop PDFs into the matching folder:
+Drop PDFs (or JPG, PNG, and WebP scans) into the matching folder:
 
 ```text
 notes/semester-3/discrete-mathematics/

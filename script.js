@@ -83,6 +83,14 @@ const FILE_ICON = `
     <path d="M14 2v6h6"></path>
   </svg>`;
 
+const IMAGE_ICON = `
+  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+    <circle cx="8.5" cy="9.5" r="1.5"></circle>
+    <path d="m21 15-5-5L5 21"></path>
+  </svg>`;
+
 const DOWNLOAD_ICON = `
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
     stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -90,6 +98,17 @@ const DOWNLOAD_ICON = `
     <path d="m7 10 5 5 5-5"></path>
     <path d="M5 21h14"></path>
   </svg>`;
+
+/* File extensions that can be listed next to their display badge. */
+const DOCUMENT_TYPES = new Map([
+  ["pdf", "PDF"],
+  ["jpg", "JPG"],
+  ["jpeg", "JPG"],
+  ["png", "PNG"],
+  ["webp", "WEBP"],
+]);
+
+const DOCUMENT_PATTERN = /\.(pdf|jpe?g|png|webp)$/i;
 
 /* ==========================================================================
    Names from paths
@@ -132,12 +151,17 @@ function subjectName(folder) {
 
 function documentTitle(filename) {
   const text = safeDecode(filename)
-    .replace(/\.pdf$/i, "")
+    .replace(DOCUMENT_PATTERN, "")
     .replace(/[-_]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 
   return titleCase(text) || "Untitled";
+}
+
+function documentType(path) {
+  const match = /\.([a-z0-9]+)$/i.exec(path);
+  return match ? DOCUMENT_TYPES.get(match[1].toLowerCase()) : undefined;
 }
 
 function encodeHref(segments) {
@@ -169,7 +193,11 @@ function buildLibrary(paths) {
   const groups = new Map();
 
   for (const rawPath of paths) {
-    if (typeof rawPath !== "string" || !/\.pdf$/i.test(rawPath)) continue;
+    if (typeof rawPath !== "string") continue;
+
+    const type = documentType(rawPath);
+
+    if (!type) continue;
 
     const segments = rawPath
       .replace(/^\/+/, "")
@@ -199,6 +227,7 @@ function buildLibrary(paths) {
     group.documents.push({
       title: documentTitle(segments[segments.length - 1]),
       href: encodeHref(segments),
+      type,
     });
   }
 
@@ -232,7 +261,10 @@ const resourceGrid = document.getElementById("resource-grid");
 const libraryEmpty = document.getElementById("library-empty");
 const libraryEmptyTitle = document.getElementById("library-empty-title");
 const libraryEmptyCopy = document.getElementById("library-empty-copy");
+const searchField = document.getElementById("search-field");
 const searchInput = document.getElementById("resource-search");
+const searchClear = document.getElementById("search-clear");
+const backToTop = document.getElementById("back-to-top");
 
 const elements = SECTIONS.map((section) => ({
   ...section,
@@ -248,11 +280,28 @@ function semesterLabel(id) {
   return `Semester ${id.split("-").pop()}`;
 }
 
+function semesterResourceCount(id) {
+  const semester = LIBRARY[id];
+
+  if (!semester) return 0;
+
+  return SECTIONS.reduce(
+    (total, section) =>
+      total +
+      (semester[section.key] || []).reduce(
+        (count, group) => count + group.documents.length,
+        0
+      ),
+    0
+  );
+}
+
 function buildTabs() {
   const fragment = document.createDocumentFragment();
 
   SEMESTER_IDS.forEach((id) => {
     const tab = document.createElement("button");
+    const count = semesterResourceCount(id);
 
     tab.type = "button";
     tab.id = `semester-tab-${id}`;
@@ -261,7 +310,33 @@ function buildTabs() {
     tab.setAttribute("aria-controls", "semester-panel");
     tab.setAttribute("aria-selected", String(id === activeSemesterId));
     tab.tabIndex = id === activeSemesterId ? 0 : -1;
-    tab.textContent = semesterLabel(id);
+    tab.setAttribute(
+      "aria-label",
+      count > 0
+        ? `${semesterLabel(id)}, ${plural(count, "document")}`
+        : semesterLabel(id)
+    );
+
+    const label = document.createElement("span");
+    label.className = "tab-label";
+    label.setAttribute("aria-hidden", "true");
+    label.textContent = semesterLabel(id);
+
+    const shortLabel = document.createElement("span");
+    shortLabel.className = "tab-label-short";
+    shortLabel.setAttribute("aria-hidden", "true");
+    shortLabel.textContent = `Sem ${id.split("-").pop()}`;
+
+    tab.append(label, shortLabel);
+
+    if (count > 0) {
+      const badge = document.createElement("span");
+
+      badge.className = "tab-count";
+      badge.setAttribute("aria-hidden", "true");
+      badge.textContent = String(count);
+      tab.append(badge);
+    }
 
     tab.addEventListener("click", () => selectSemester(id));
     fragment.append(tab);
@@ -282,6 +357,7 @@ function selectSemester(id) {
   activeSemesterId = id;
   activeQuery = "";
   searchInput.value = "";
+  updateSearchState();
   updateTabs();
   renderLibrary();
 }
@@ -320,17 +396,58 @@ semesterTabs.addEventListener("keydown", (event) => {
    Search
    ========================================================================== */
 
+function updateSearchState() {
+  const hasValue = searchInput.value.length > 0;
+
+  searchField.classList.toggle("has-value", hasValue);
+  searchClear.hidden = !hasValue;
+}
+
+function clearSearch({ focus = false } = {}) {
+  searchInput.value = "";
+  activeQuery = "";
+  updateSearchState();
+  renderLibrary();
+
+  if (focus) searchInput.focus();
+}
+
 searchInput.addEventListener("input", () => {
   activeQuery = searchInput.value.trim();
+  updateSearchState();
   renderLibrary();
 });
 
 searchInput.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && searchInput.value) {
-    searchInput.value = "";
-    activeQuery = "";
-    renderLibrary();
+  if (event.key === "Escape") {
+    if (searchInput.value) {
+      clearSearch({ focus: true });
+    } else {
+      searchInput.blur();
+    }
   }
+});
+
+searchClear.addEventListener("click", () => clearSearch({ focus: true }));
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) {
+    return;
+  }
+
+  const target = event.target;
+
+  if (
+    target instanceof HTMLElement &&
+    (target.isContentEditable ||
+      /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))
+  ) {
+    return;
+  }
+
+  event.preventDefault();
+  searchInput.focus();
+  searchInput.select();
 });
 
 /* ==========================================================================
@@ -360,6 +477,8 @@ function plural(count, singular, pluralForm = `${singular}s`) {
 
 function createDocument(doc) {
   const item = document.createElement("li");
+  const typeLabel = doc.type || "PDF";
+
   item.className = "document";
 
   const openLink = document.createElement("a");
@@ -369,10 +488,14 @@ function createDocument(doc) {
   openLink.rel = "noopener";
   openLink.setAttribute(
     "aria-label",
-    `${doc.title} — PDF (opens in a new tab)`
+    `${doc.title} — ${typeLabel} (opens in a new tab)`
   );
   openLink.title = doc.title;
   openLink.innerHTML = FILE_ICON;
+
+  if (typeLabel !== "PDF") {
+    openLink.innerHTML = IMAGE_ICON;
+  }
 
   const name = document.createElement("span");
   name.className = "document-name";
@@ -380,7 +503,7 @@ function createDocument(doc) {
 
   const type = document.createElement("span");
   type.className = "document-type";
-  type.textContent = "PDF";
+  type.textContent = typeLabel;
 
   openLink.append(name, type);
 
@@ -388,8 +511,11 @@ function createDocument(doc) {
   downloadLink.className = "document-download";
   downloadLink.href = doc.href;
   downloadLink.download = "";
-  downloadLink.title = `Download ${doc.title} (PDF)`;
-  downloadLink.setAttribute("aria-label", `Download ${doc.title} — PDF`);
+  downloadLink.title = `Download ${doc.title} (${typeLabel})`;
+  downloadLink.setAttribute(
+    "aria-label",
+    `Download ${doc.title} — ${typeLabel}`
+  );
   downloadLink.innerHTML = DOWNLOAD_ICON;
 
   item.append(openLink, downloadLink);
@@ -521,8 +647,29 @@ function renderLibrary() {
 }
 
 /* ==========================================================================
+   Back to top
+   ========================================================================== */
+
+function updateBackToTop() {
+  backToTop.classList.toggle("is-visible", window.scrollY > 480);
+}
+
+window.addEventListener("scroll", updateBackToTop, { passive: true });
+
+backToTop.addEventListener("click", () => {
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+});
+
+/* ==========================================================================
    Initialise
    ========================================================================== */
+
+updateSearchState();
+updateBackToTop();
 
 async function loadLibrary() {
   try {
