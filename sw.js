@@ -1,7 +1,7 @@
 /* Minimal offline cache: page shell + PDFs you've opened. */
-const CACHE = "beu-notes-v3";
-const SHELL = ["./", "./style.css", "./app.js", "./icon.svg", "./icon-dark.svg",
-               "./apple-touch-icon.png", "./apple-touch-icon-dark.png"];
+const CACHE = "beu-notes-v6";
+const SHELL = ["./", "./styles.css", "./app.js", "./assets/icon.svg", "./assets/icon-dark.svg",
+               "./assets/apple-touch-icon.png", "./assets/apple-touch-icon-dark.png"];
 const DOC_PATH = /^\/?(notes|midsem|pyqs)\//;
 
 self.addEventListener("install", (event) => {
